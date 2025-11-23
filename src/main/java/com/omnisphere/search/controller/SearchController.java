@@ -3,7 +3,7 @@ package com.omnisphere.search.controller;
 import org.springframework.web.bind.annotation.*;
 import com.omnisphere.search.client.CatalogworkerClient;
 @RestController
-@RequestMapping("/search")
+@RequestMapping("/v2")
 public class SearchController {
     private final CatalogworkerClient catalogworkerClient;
     public SearchController(CatalogworkerClient catalogworkerClient) {
@@ -12,6 +12,6 @@ public class SearchController {
 
     @GetMapping("/{id}")
     public String getSearch(@PathVariable String id) {
-        String catalogworkerData = catalogworkerClient.fetchCatalogworker(id);        return "search-service data for ID: " + id;
+        String catalogworkerData = catalogworkerClient.fetchCatalogworker(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
